@@ -109,6 +109,16 @@ The publishing source is configured in [Settings → Pages](https://github.com/r
 
 The `data/` directory contains separate JSON files for `questions`, `modes`, `episodes`, `demo` and `rules`. Keep question IDs and answer-group IDs stable, preserve five clues per question, and update mode counts when adding or removing questions. Changes in the original Google Sheet do not automatically sync to GitHub.
 
+## Validation
+
+Run the same checks as GitHub Actions with Node.js 24 from the repository root.
+
+```sh
+node --test --test-isolation=none tests/*.test.mjs
+```
+
+No packages are required. The suite checks question fields, IDs, modes, Demo categories, episode availability, scoring and answer matching. Review warnings for shared answers and repeated clue sets before editing groups. A title and a character may intentionally share a name. The tests check structure and gameplay, not factual accuracy.
+
 ## Known limitations
 
 - Answers are publicly accessible in the public JSON files. This is intentional for the static version.
