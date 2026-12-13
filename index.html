@@ -12,7 +12,9 @@
       <button id="home" aria-label="หน้าหลัก">
         <img src="./assets/logo.png" alt="MNL" />
       </button>
-      <strong>FAN CHALLENGE</strong><span id="crumb"></span>
+      <strong>FAN CHALLENGE</strong
+      ><button hidden id="back" aria-label="ย้อนกลับ"></button
+      ><span id="crumb"></span>
       <div class="nav-actions">
         <button id="history" aria-label="ประวัติคะแนน">
           <span>ประวัติคะแนน</span>
@@ -20,7 +22,7 @@
         <button id="fullscreen" hidden></button>
       </div>
     </header>
-    <main id="app" aria-live="polite">กำลังโหลดข้อมูล…</main>
+    <main tabindex="-1" id="app" aria-live="polite">กำลังโหลดข้อมูล…</main>
     <footer>ROOM 508 · MNL FAN CHALLENGE</footer>
     <script type="module" src="./js/app.js"></script>
   </body>

@@ -54,7 +54,18 @@ function act(action, value) {
     drawGame();
     if (action === "clue" && draft !== undefined && app.querySelector("#guess"))
       app.querySelector("#guess").value = draft;
-    if (action === "next") window.scrollTo(0, 0);
+    if (action === "judge")
+      app
+        .querySelector(`[data-action="judge"][data-index="${value}"]`)
+        ?.focus();
+    if (action === "clue")
+      app
+        .querySelector(`[data-action="clue"]:not(:disabled)`)
+        ?.focus({ preventScroll: true });
+    if (action === "next") {
+      app.focus();
+      window.scrollTo(0, 0);
+    }
   });
 }
 app.addEventListener("click", (ev) => {
@@ -147,4 +158,16 @@ full.onclick = async () => {
   } catch {
     fail(new Error("ไม่สามารถเปิดโหมดเต็มจอได้"));
   }
+};
+
+const back = document.querySelector("#back");
+back.innerHTML = icon("back");
+back.onclick = () => {
+  if (busy || !state.catalog) return;
+  if (state.screen === "categories") return rules();
+  if (state.screen === "game" && !confirm("ออกจากเกมนี้หรือไม่?")) return;
+  if (["game", "finish"].includes(state.screen)) {
+    if (state.game.mode === "DEMO") rules();
+    else setup(state.game.mode);
+  } else drawHome();
 };
