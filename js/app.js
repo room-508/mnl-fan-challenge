@@ -1,8 +1,9 @@
+import { createTimelineUI } from "./timeline-ui.js";
 import { createDunedaysUI } from "./dunedays-ui.js";
 import { icon } from "./icons.js";
 import { loadData, getCatalog, loadDunedays } from "./data.js";
 import { startGame, gameAction } from "./engine.js";
-import { createUI } from "./ui.js";
+import { createUI } from "./ui.js?v=ep02";
 import { clearHistory } from "./storage.js";
 const app = document.getElementById("app");
 const state = { catalog: null, game: null, screen: "loading", roundCount: 5 };
@@ -20,9 +21,11 @@ const {
 } = createUI(app, state, act);
 const episode = createDunedaysUI(app, page);
 let episodeDeck;
+const timeline = createTimelineUI(app, page);
+let timelineDeck;
 function canLeaveGame() {
   return (
-    !["game", "dunedays-game"].includes(state.screen) ||
+    !["game", "dunedays-game", "timeline-game"].includes(state.screen) ||
     confirm("ออกจากเกมนี้หรือไม่?")
   );
 }
@@ -89,6 +92,20 @@ app.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-action]");
   if (!b || busy) return;
   switch (b.dataset.action) {
+    case "marvel-timeline":
+      run(async () => {
+        if (!timelineDeck) {
+          const response = await fetch(
+            new URL("../data/marvel-timeline.json", import.meta.url),
+          );
+          if (!response.ok)
+            throw new Error("โหลดคำถาม Marvel Timeline ไม่สำเร็จ กรุณาลองอีกครั้ง");
+          timelineDeck = await response.json();
+        }
+        timeline.setup(timelineDeck);
+        app.focus();
+      });
+      break;
     case "dunedays":
       run(async () => {
         episodeDeck ??= await loadDunedays();

@@ -14,9 +14,10 @@
   },
   {
     "id": "EP02",
-    "title": "Coming Soon",
-    "locked": true,
-    "demo": false
+    "title": "Marvel Timeline",
+    "locked": false,
+    "demo": false,
+    "deck": "marvel-timeline"
   },
   {
     "id": "EP03",

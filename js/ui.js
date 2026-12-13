@@ -53,10 +53,24 @@ export function createUI(app, state, act) {
   function scoring() {
     return `<div class="points" aria-label="คะแนนตามจำนวนคำใบ้">${[5, 4, 3, 2, 1].map((n, i) => `<div><b>${n}</b><small>${i === 0 ? "0–1" : i + 1} ป้าย</small></div>`).join("")}</div>`;
   }
+  function episodeButton(ep) {
+    if (!ep.locked) {
+      if (ep.demo) return btn("PLAY", "rules", "primary");
+      if (ep.deck === "dunedays" || ep.deck === "marvel-timeline") {
+        return btn(
+          "PLAY",
+          ep.deck,
+          "primary",
+          `aria-label="Play ${e(ep.title)}"`,
+        );
+      }
+    }
+    return `<small>${icon("lock")} Locked</small>`;
+  }
   function drawHome() {
     page("home", "");
     state.game = null;
-    app.innerHTML = `<div class="hero"><div class="tag">ROOM 508 · THE QUIZ SHOW</div><h1>HOW WELL DO YOU <em>KNOW?</em></h1><p>5 คำใบ้ · 1 คำตอบ · ท้าทายความเป็นแฟนตัวจริง</p><div class="stats"><div><b>${state.catalog.questionCount}</b><small>QUESTIONS</small></div><div><b>${state.catalog.modes.length}</b><small>MODES</small></div><div><b>5</b><small>CLUES</small></div></div>${btn(icon("play") + " เล่น Demo Round", "rules", "primary")}</div><div class="row"><h2>QUICK PLAY</h2><span class="muted">${state.catalog.modes.length} MODES</span></div><div class="grid">${state.catalog.modes.map((m, i) => `<button class="tile" data-action="setup" data-mode="${e(m.code)}"><img src="./assets/modes/${e(m.code)}.webp" alt=""><div class="tag">${String(i + 1).padStart(2, "0")}</div><b>${e(m.name)}</b><small>${e(m.description)}</small><small>${e(m.count)} QUESTIONS</small>${icon("arrow")}</button>`).join("")}</div><h2>EPISODES</h2>${state.catalog.episodes.map((ep) => `<div class="episode row"><span class="tag">${e(ep.id)}</span><b>${e(ep.title)}</b>${!ep.locked && ep.demo ? btn("PLAY", "rules", "primary") : !ep.locked && ep.deck === "dunedays" ? btn("PLAY", "dunedays", "primary", `aria-label="Play Dunedays"`) : `<small>${icon("lock")} Locked</small>`}</div>`).join("")}<p class="muted notice">คำตอบอยู่ในไฟล์สาธารณะของเว็บไซต์ · คะแนนบันทึกในเบราว์เซอร์นี้เท่านั้น</p>`;
+    app.innerHTML = `<div class="hero"><div class="tag">ROOM 508 · THE QUIZ SHOW</div><h1>HOW WELL DO YOU <em>KNOW?</em></h1><p>5 คำใบ้ · 1 คำตอบ · ท้าทายความเป็นแฟนตัวจริง</p><div class="stats"><div><b>${state.catalog.questionCount}</b><small>QUESTIONS</small></div><div><b>${state.catalog.modes.length}</b><small>MODES</small></div><div><b>5</b><small>CLUES</small></div></div>${btn(icon("play") + " เล่น Demo Round", "rules", "primary")}</div><div class="row"><h2>QUICK PLAY</h2><span class="muted">${state.catalog.modes.length} MODES</span></div><div class="grid">${state.catalog.modes.map((m, i) => `<button class="tile" data-action="setup" data-mode="${e(m.code)}"><img src="./assets/modes/${e(m.code)}.webp" alt=""><div class="tag">${String(i + 1).padStart(2, "0")}</div><b>${e(m.name)}</b><small>${e(m.description)}</small><small>${e(m.count)} QUESTIONS</small>${icon("arrow")}</button>`).join("")}</div><h2>EPISODES</h2>${state.catalog.episodes.map((ep) => `<div class="episode row"><span class="tag">${e(ep.id)}</span><b>${e(ep.title)}</b>${episodeButton(ep)}</div>`).join("")}<p class="muted notice">คำตอบอยู่ในไฟล์สาธารณะของเว็บไซต์ · คะแนนบันทึกในเบราว์เซอร์นี้เท่านั้น</p>`;
   }
   function rules() {
     page("rules", "Demo / Rules");

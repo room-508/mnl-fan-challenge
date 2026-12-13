@@ -875,3 +875,59 @@ progress {
 #app[data-screen="dunedays-game"] dialog li {
   margin-block: 6px;
 }
+
+[data-screen^="timeline-"] {
+  max-width: 840px;
+}
+.timeline-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+#timeline-form .players label[hidden] {
+  display: none;
+}
+.timeline-slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+.timeline-slots li {
+  display: grid;
+  justify-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px;
+  color: var(--accent);
+}
+.timeline-choices .clue {
+  min-height: 52px;
+}
+.timeline-rank {
+  margin-left: auto;
+  color: var(--accent);
+}
+.timeline-answer {
+  padding-inline-start: 28px;
+}
+.timeline-answer small {
+  display: block;
+}
+.timeline-handoff {
+  margin-top: 20px;
+}
+.timeline-results {
+  padding: 0;
+  list-style: none;
+}
+[data-screen="timeline-game"] details a {
+  color: var(--accent);
+}
+.timeline-correct {
+  color: #8be3b1;
+}
+.timeline-incorrect {
+  color: #ffabb8;
+}

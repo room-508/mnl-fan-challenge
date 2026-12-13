@@ -47,6 +47,10 @@ Questions may belong to multiple modes. The total number of distinct questions i
 | 4 | 2 |
 | 5 | 1 |
 
+### EP02 · Marvel Timeline
+
+One to four players take turns arranging five MCU film events. After everyone locks in an order, each correct position earns one point. The game uses 50 questions across three levels and offers 5, 10, or 20 questions depending on the selected pool. Each reveal links to a film dialogue transcript and an independent plot summary.
+
 ### EP01 · Dunedays
 
 Choose one to four players. The host awards points across 20 trivia questions, four five-clue characters, and two timeline challenges. The timeline reveal follows the source sheet order. Dunedays scores last for the current game.
@@ -63,7 +67,8 @@ Choose CHARACTER, SPECIAL ITEM or LOCATION as the starting category. The host re
 | --- | --- | --- |
 | DEMO | Demo Round | Playable |
 | EP01 | Dunedays | Playable |
-| EP02–EP05 | Coming Soon | Locked |
+| EP02 | Marvel Timeline | Playable |
+| EP03–EP05 | Coming Soon | Locked |
 
 ## Technical overview
 
