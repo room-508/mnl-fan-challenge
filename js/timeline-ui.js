@@ -186,15 +186,30 @@ export function createTimelineUI(app, page) {
       app.focus();
       return;
     }
+    const undoneId = action === "undo" ? game.selection.at(-1) : undefined;
     changeTimeline(game, action, control.dataset.eventId);
     draw();
     if (["pick", "undo", "reset"].includes(action)) {
-      (
-        app.querySelector(
-          `[data-timeline-action="${action}"]:not(:disabled)`,
-        ) ??
-        app.querySelector('[data-timeline-action="confirm"]:not(:disabled)')
-      )?.focus({ preventScroll: true });
+      const sameAction = app.querySelector(
+        `[data-timeline-action="${action}"]:not(:disabled)`,
+      );
+      if (sameAction) {
+        sameAction.focus({ preventScroll: true });
+      } else if (action === "pick") {
+        app
+          .querySelector('[data-timeline-action="confirm"]')
+          .focus({ preventScroll: true });
+      } else {
+        const choices = [
+          ...app.querySelectorAll(
+            '[data-timeline-action="pick"]:not(:disabled)',
+          ),
+        ];
+        (
+          choices.find((choice) => choice.dataset.eventId === undoneId) ??
+          choices[0]
+        ).focus();
+      }
     } else {
       window.scrollTo(0, 0);
       app.focus();

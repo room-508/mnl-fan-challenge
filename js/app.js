@@ -1,4 +1,4 @@
-import { createTimelineUI } from "./timeline-ui.js?v=player-heading";
+import { createTimelineUI } from "./timeline-ui.js?v=ep02-focus";
 import { createDunedaysUI } from "./dunedays-ui.js";
 import { icon } from "./icons.js";
 import { loadData, getCatalog, loadDunedays } from "./data.js";
