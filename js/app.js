@@ -1,3 +1,4 @@
+import { icon } from "./icons.js";
 import { loadData, getCatalog } from "./data.js";
 import { startGame, gameAction } from "./engine.js";
 import { createUI } from "./ui.js";
@@ -60,6 +61,12 @@ app.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-action]");
   if (!b || busy) return;
   switch (b.dataset.action) {
+    case "answer":
+      app.querySelector("dialog").showModal();
+      break;
+    case "dismiss":
+      app.querySelector("dialog").close();
+      break;
     case "setup":
       setup(b.dataset.mode);
       break;
@@ -119,3 +126,25 @@ run(async () => {
   state.catalog = getCatalog(db);
   drawHome();
 });
+document.querySelector("#home").insertAdjacentHTML("beforeend", icon("home"));
+document
+  .querySelector("#history")
+  .insertAdjacentHTML("afterbegin", icon("trophy"));
+const full = document.querySelector("#fullscreen");
+full.hidden = !document.fullscreenEnabled;
+function updateFull() {
+  const active = !!document.fullscreenElement;
+  full.title = active ? "ออกจากโหมดเต็มจอ" : "เต็มจอ";
+  full.setAttribute("aria-label", full.title);
+  full.innerHTML = icon(active ? "shrink" : "expand");
+}
+updateFull();
+document.addEventListener("fullscreenchange", updateFull);
+full.onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    fail(new Error("ไม่สามารถเปิดโหมดเต็มจอได้"));
+  }
+};

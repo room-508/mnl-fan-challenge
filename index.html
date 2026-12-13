@@ -3,16 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101116" />
+    <meta name="theme-color" content="#0d0b10" />
     <title>MNL FAN CHALLENGE | ROOM 508</title>
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
     <header>
-      <strong><em>MNL</em> FAN CHALLENGE</strong>
+      <button id="home" aria-label="หน้าหลัก">
+        <img src="./assets/logo.png" alt="MNL" />
+      </button>
+      <strong>FAN CHALLENGE</strong><span id="crumb"></span>
       <div class="nav-actions">
-        <button id="history">ประวัติคะแนน</button
-        ><button id="home">⌂ Home</button>
+        <button id="history" aria-label="ประวัติคะแนน">
+          <span>ประวัติคะแนน</span>
+        </button>
+        <button id="fullscreen" hidden></button>
       </div>
     </header>
     <main id="app" aria-live="polite">กำลังโหลดข้อมูล…</main>

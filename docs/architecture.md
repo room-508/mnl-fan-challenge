@@ -11,3 +11,7 @@ The page loads `js/app.js` as a browser module. Keep asset URLs relative so depl
 ## Before merging
 
 Serve the project over HTTP. Check the home screen on mobile and desktop. Play a Quick Play game, open a clue while typing, submit a guess and check history after completion. Play Demo, toggle a player's score and confirm that history stays unchanged. Check the browser console and verify all five JSON requests succeed.
+
+## Visual assets
+
+The MNL logo and eight Quick Play cover photos come from the original ROOM 508 Apps Script deployment. Filenames match mode codes. Keep those paths aligned when adding modes.
