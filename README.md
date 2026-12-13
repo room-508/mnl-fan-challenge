@@ -1,1 +1,130 @@
-# mnl-fan-challenge
+# MNL FAN CHALLENGE
+
+**ROOM 508 · THE QUIZ SHOW**
+
+A Thai-language entertainment quiz for movie and TV fans. Reveal up to five clues, guess the answer, and earn more points by revealing fewer clues.
+
+[**Play MNL FAN CHALLENGE**](https://room-508.github.io/mnl-fan-challenge/)
+
+## Features
+
+- 735 Quick Play questions across 8 game modes and 699 unique answer groups.
+- Randomized games of 5, 10, 20 or 50 questions, without repeating answer groups within a game.
+- Five interactive clue cards, automatic answer validation and answer explanations.
+- Demo Round with three categories, four customizable player names and host-controlled scoring.
+- Local Quick Play score history (up to 100 completed games).
+- Responsive layout for mobile, tablet and desktop.
+- Fully static website hosted on GitHub Pages; no backend, API key or Google Apps Script required.
+
+## Quick Play modes
+
+| Mode | Description | Questions |
+| --- | --- | ---: |
+| THE MIX | คละทุกหมวด | 735 |
+| MNL REWIND | ย้อนรอยหนัง MNL | 133 |
+| MNL BINGE | ย้อนรอยซีรีส์ MNL | 120 |
+| BLOCKBUSTER | มหากาพย์หนังเทศ | 120 |
+| SIAM CINEMA | มนตร์เสน่ห์หนังไทย | 127 |
+| BINGE WATCH | เซียนซีรีส์ | 166 |
+| GLOBAL ICONS | ตัวละครระดับโลก | 116 |
+| SIAM ICONS | ตัวละครขวัญใจคนไทย | 106 |
+
+Questions may belong to multiple modes. The total number of distinct questions is 735, not the sum of the rows above.
+
+## How to play
+
+1. Select a Quick Play mode and the number of questions.
+2. Open clue cards in any order, or answer immediately.
+3. Submit your answer. Each question allows one attempt; a wrong answer or a skipped question earns zero points.
+4. Review the answer and move to the next question.
+5. Complete the game to save your score locally.
+
+| Clues opened | Points for a correct answer |
+| ---: | ---: |
+| 0–1 | 5 |
+| 2 | 4 |
+| 3 | 3 |
+| 4 | 2 |
+| 5 | 1 |
+
+### Demo Round
+
+Choose CHARACTER, SPECIAL ITEM or LOCATION as the starting category. The host reveals the answer and awards or removes points for each of the four players. Demo scores are separate from Quick Play history.
+
+### Episodes
+
+| Episode | Title | Status |
+| --- | --- | --- |
+| DEMO | Demo Round | Playable |
+| EP01 | Marvel Cinematic Universe | Locked |
+| EP02–EP05 | Coming Soon | Locked |
+
+## Technical overview
+
+| Component | Technology |
+| --- | --- |
+| Frontend | HTML5, CSS3, vanilla JavaScript |
+| Database | JSON embedded in `index.html` |
+| State | In-memory game state |
+| Score history | Browser `localStorage` |
+| Hosting | GitHub Pages (`main`, repository root) |
+
+The question database was migrated from the original Google Sheets application. The original spreadsheet and Apps Script were not modified.
+
+### Repository structure
+
+```text
+mnl-fan-challenge/
+├── index.html    # UI, game engine and embedded question database
+└── README.md     # Project documentation
+```
+
+## Development and deployment
+
+To run locally, open `index.html` in a modern browser, or serve the repository with Python:
+
+```bash
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000/`.
+
+To publish changes:
+
+1. Edit or replace `index.html`.
+2. Commit the changes to `main`.
+3. GitHub Pages automatically rebuilds the site.
+4. Check the [Actions tab](https://github.com/room-508/mnl-fan-challenge/actions) for deployment status.
+
+The publishing source is configured in [Settings → Pages](https://github.com/room-508/mnl-fan-challenge/settings/pages): **Deploy from a branch**, `main`, `/ (root)`.
+
+## Data and maintenance
+
+The `embedded-data` JSON script contains `questions`, `modes`, `episodes`, `demo` and `rules`. Keep question IDs and answer-group IDs stable, preserve five clues per question, and update mode counts when adding or removing questions. Changes in the original Google Sheet do not automatically sync to GitHub.
+
+## Known limitations
+
+- Answers are publicly accessible in the HTML source. This is intentional for the static version.
+- Game sessions and scores are not synchronized across devices or players. Clearing browser storage removes local history.
+- Locked episodes, special clues, jackpots and score multipliers are not implemented as playable features in this release.
+- Answer images and references depend on third-party URLs; availability is not guaranteed.
+- No shared leaderboard or administrative content editor is included.
+
+## Changelog
+
+### v1.0.1 — 2026-12-13
+
+- Fixed an undefined `draft` variable when opening clues.
+- Preserved partially typed answers when opening another clue.
+- Fixed answer validation for numeric titles such as *1917*, *2012* and *1899*.
+- Preserved all 735 questions and all eight modes.
+
+### v1.0.0 — 2026-12-13
+
+- Initial GitHub Pages release.
+- Migrated the Quick Play question database, Demo Round, rules and episode catalog.
+- Implemented clue interactions, scoring and local game history.
+
+## Credits
+
+Created for **ROOM 508 / MNL Podcast**. Movie and TV titles, characters, images and linked references belong to their respective rights holders. No license for redistribution of third-party media is implied.
