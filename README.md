@@ -47,6 +47,12 @@ Questions may belong to multiple modes. The total number of distinct questions i
 | 4 | 2 |
 | 5 | 1 |
 
+### EP01 · Dunedays
+
+Choose one to four players. The host awards points across 20 trivia questions, four five-clue characters, and two timeline challenges. The timeline reveal follows the source sheet order. Dunedays scores last for the current game.
+
+The [Dunesday Quiz sheet](https://docs.google.com/spreadsheets/d/1glQ5-zRVwt2FF0IKhubaHrcujhQiZRjXFNZqcMTKwOM/edit) was imported into `data/dunedays.json`. Publish a new copy of the JSON to apply spreadsheet edits.
+
 ### Demo Round
 
 Choose CHARACTER, SPECIAL ITEM or LOCATION as the starting category. The host reveals the answer and awards or removes points for each of the four players. Demo scores are separate from Quick Play history.
@@ -56,7 +62,7 @@ Choose CHARACTER, SPECIAL ITEM or LOCATION as the starting category. The host re
 | Episode | Title | Status |
 | --- | --- | --- |
 | DEMO | Demo Round | Playable |
-| EP01 | Marvel Cinematic Universe | Locked |
+| EP01 | Dunedays | Playable |
 | EP02–EP05 | Coming Soon | Locked |
 
 ## Technical overview

@@ -1,5 +1,6 @@
+import { createDunedaysUI } from "./dunedays-ui.js";
 import { icon } from "./icons.js";
-import { loadData, getCatalog } from "./data.js";
+import { loadData, getCatalog, loadDunedays } from "./data.js";
 import { startGame, gameAction } from "./engine.js";
 import { createUI } from "./ui.js";
 import { clearHistory } from "./storage.js";
@@ -7,8 +8,24 @@ const app = document.getElementById("app");
 const state = { catalog: null, game: null, screen: "loading", roundCount: 5 };
 let busy = false,
   db;
-const { fail, drawHome, rules, categories, drawGame, setup, drawHistory } =
-  createUI(app, state, act);
+const {
+  fail,
+  page,
+  drawHome,
+  rules,
+  categories,
+  drawGame,
+  setup,
+  drawHistory,
+} = createUI(app, state, act);
+const episode = createDunedaysUI(app, page);
+let episodeDeck;
+function canLeaveGame() {
+  return (
+    !["game", "dunedays-game"].includes(state.screen) ||
+    confirm("ออกจากเกมนี้หรือไม่?")
+  );
+}
 async function run(fn) {
   if (busy) return;
   busy = true;
@@ -72,6 +89,13 @@ app.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-action]");
   if (!b || busy) return;
   switch (b.dataset.action) {
+    case "dunedays":
+      run(async () => {
+        episodeDeck ??= await loadDunedays();
+        episode.setup(episodeDeck);
+        app.focus();
+      });
+      break;
     case "answer":
       app.querySelector("dialog").showModal();
       break;
@@ -117,20 +141,10 @@ app.addEventListener("click", (ev) => {
   }
 });
 document.getElementById("home").addEventListener("click", () => {
-  if (
-    state.catalog &&
-    !busy &&
-    (state.screen !== "game" || confirm("ออกจากเกมนี้หรือไม่?"))
-  )
-    drawHome();
+  if (state.catalog && !busy && canLeaveGame()) drawHome();
 });
 document.getElementById("history").addEventListener("click", () => {
-  if (
-    state.catalog &&
-    !busy &&
-    (state.screen !== "game" || confirm("ออกจากเกมนี้หรือไม่?"))
-  )
-    drawHistory();
+  if (state.catalog && !busy && canLeaveGame()) drawHistory();
 });
 run(async () => {
   db = await loadData();
@@ -165,7 +179,7 @@ back.innerHTML = icon("back");
 back.onclick = () => {
   if (busy || !state.catalog) return;
   if (state.screen === "categories") return rules();
-  if (state.screen === "game" && !confirm("ออกจากเกมนี้หรือไม่?")) return;
+  if (!canLeaveGame()) return;
   if (["game", "finish"].includes(state.screen)) {
     if (state.game.mode === "DEMO") rules();
     else setup(state.game.mode);

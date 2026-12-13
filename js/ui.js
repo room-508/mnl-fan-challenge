@@ -1,18 +1,20 @@
 import { icon } from "./icons.js";
 import { historyRead } from "./storage.js";
+export const escapeHtml = (v) =>
+  String(v ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[c],
+  );
+
+const e = escapeHtml;
 export function createUI(app, state, act) {
-  const e = (v) =>
-    String(v ?? "").replace(
-      /[&<>"']/g,
-      (c) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        })[c],
-    );
   function safeUrl(v) {
     try {
       const u = new URL(v);
@@ -54,7 +56,7 @@ export function createUI(app, state, act) {
   function drawHome() {
     page("home", "");
     state.game = null;
-    app.innerHTML = `<div class="hero"><div class="tag">ROOM 508 · THE QUIZ SHOW</div><h1>HOW WELL DO YOU <em>KNOW?</em></h1><p>5 คำใบ้ · 1 คำตอบ · ท้าทายความเป็นแฟนตัวจริง</p><div class="stats"><div><b>${state.catalog.questionCount}</b><small>QUESTIONS</small></div><div><b>${state.catalog.modes.length}</b><small>MODES</small></div><div><b>5</b><small>CLUES</small></div></div>${btn(icon("play") + " เล่น Demo Round", "rules", "primary")}</div><div class="row"><h2>QUICK PLAY</h2><span class="muted">${state.catalog.modes.length} MODES</span></div><div class="grid">${state.catalog.modes.map((m, i) => `<button class="tile" data-action="setup" data-mode="${e(m.code)}"><img src="./assets/modes/${e(m.code)}.webp" alt=""><div class="tag">${String(i + 1).padStart(2, "0")}</div><b>${e(m.name)}</b><small>${e(m.description)}</small><small>${e(m.count)} QUESTIONS</small>${icon("arrow")}</button>`).join("")}</div><h2>EPISODES</h2>${state.catalog.episodes.map((ep) => `<div class="episode row"><span class="tag">${e(ep.id)}</span><b>${e(ep.title)}</b>${ep.demo && !ep.locked ? btn("PLAY", "rules", "primary") : `<small>${icon("lock")} Locked</small>`}</div>`).join("")}<p class="muted notice">คำตอบอยู่ในไฟล์สาธารณะของเว็บไซต์ · คะแนนบันทึกในเบราว์เซอร์นี้เท่านั้น</p>`;
+    app.innerHTML = `<div class="hero"><div class="tag">ROOM 508 · THE QUIZ SHOW</div><h1>HOW WELL DO YOU <em>KNOW?</em></h1><p>5 คำใบ้ · 1 คำตอบ · ท้าทายความเป็นแฟนตัวจริง</p><div class="stats"><div><b>${state.catalog.questionCount}</b><small>QUESTIONS</small></div><div><b>${state.catalog.modes.length}</b><small>MODES</small></div><div><b>5</b><small>CLUES</small></div></div>${btn(icon("play") + " เล่น Demo Round", "rules", "primary")}</div><div class="row"><h2>QUICK PLAY</h2><span class="muted">${state.catalog.modes.length} MODES</span></div><div class="grid">${state.catalog.modes.map((m, i) => `<button class="tile" data-action="setup" data-mode="${e(m.code)}"><img src="./assets/modes/${e(m.code)}.webp" alt=""><div class="tag">${String(i + 1).padStart(2, "0")}</div><b>${e(m.name)}</b><small>${e(m.description)}</small><small>${e(m.count)} QUESTIONS</small>${icon("arrow")}</button>`).join("")}</div><h2>EPISODES</h2>${state.catalog.episodes.map((ep) => `<div class="episode row"><span class="tag">${e(ep.id)}</span><b>${e(ep.title)}</b>${!ep.locked && ep.demo ? btn("PLAY", "rules", "primary") : !ep.locked && ep.deck === "dunedays" ? btn("PLAY", "dunedays", "primary", `aria-label="Play Dunedays"`) : `<small>${icon("lock")} Locked</small>`}</div>`).join("")}<p class="muted notice">คำตอบอยู่ในไฟล์สาธารณะของเว็บไซต์ · คะแนนบันทึกในเบราว์เซอร์นี้เท่านั้น</p>`;
   }
   function rules() {
     page("rules", "Demo / Rules");
@@ -124,5 +126,14 @@ export function createUI(app, state, act) {
     app.innerHTML = `<div class="tag">LOCAL SCORE HISTORY</div><h1>YOUR SCORES</h1><p>บันทึกเฉพาะเบราว์เซอร์นี้ · ไม่รวม Demo Round</p>${h.length ? `<div class="row total"><b>${h.length} เกม</b><em>${h.reduce((sum, r) => sum + r.score, 0)} คะแนนรวม</em></div>` + h.map((r) => `<div class="episode row"><div><b>${e(state.catalog.modes.find((m) => m.code === r.mode)?.name || r.mode)}</b><br><small>${e(new Date(r.date).toLocaleString("th-TH"))}</small></div><em><b>${e(r.score)} / ${e(r.max)}</b></em></div>`).join("") : '<div class="rule">ยังไม่มีประวัติคะแนน · เล่น Quick Play จบเกมเพื่อบันทึกคะแนน</div>'}<div class="actions">${btn("กลับหน้าหลัก", "home", "primary")}${h.length ? btn("ล้างประวัติ", "clearHistory") : ""}</div>`;
     window.scrollTo(0, 0);
   }
-  return { fail, drawHome, rules, categories, drawGame, setup, drawHistory };
+  return {
+    fail,
+    page,
+    drawHome,
+    rules,
+    categories,
+    drawGame,
+    setup,
+    drawHistory,
+  };
 }

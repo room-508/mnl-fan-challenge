@@ -21,3 +21,11 @@ export function getCatalog(db) {
     players: ["คุณมีน", "คุณตั้น", "คุณเพชร", "คุณแขกรับเชิญ"],
   };
 }
+
+export async function loadDunedays() {
+  const response = await fetch(
+    new URL("../data/dunedays.json", import.meta.url),
+  );
+  if (!response.ok) throw new Error("โหลดคำถาม Dunedays ไม่สำเร็จ กรุณาลองอีกครั้ง");
+  return response.json();
+}

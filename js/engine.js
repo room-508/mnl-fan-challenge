@@ -23,7 +23,7 @@ function matches(q, guess) {
   const n = normalize(guess);
   return !!n && variants.some((v) => normalize(v) === n);
 }
-function randomize(a) {
+export function randomize(a) {
   a = [...a];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -31,8 +31,8 @@ function randomize(a) {
   }
   return a;
 }
-function points(s) {
-  return Math.max(1, 6 - Math.max(1, s.opened.length));
+export function cluePoints(openedCount) {
+  return Math.max(1, 6 - Math.max(1, openedCount));
 }
 function publicState(s) {
   let result = {
@@ -55,7 +55,7 @@ function publicState(s) {
       s.revealed || s.opened.includes(i) ? v : null,
     ),
     revealed: s.revealed,
-    points: s.revealed ? s.earned : points(s),
+    points: s.revealed ? s.earned : cluePoints(s.opened.length),
     judged: [...s.judged],
   });
   if (s.revealed)
@@ -127,12 +127,12 @@ export function gameAction(id, revision, action, value) {
     typeof value === "string" &&
     value.trim()
   ) {
-    s.earned = points(s);
+    s.earned = cluePoints(s.opened.length);
     s.correct = matches(q, value);
     s.revealed = true;
     if (s.correct) s.scores[0] += s.earned;
   } else if (action === "reveal" && !s.revealed) {
-    s.earned = points(s);
+    s.earned = cluePoints(s.opened.length);
     s.revealed = true;
   } else if (
     action === "judge" &&

@@ -60,7 +60,10 @@ test("episode menu, playable Demo categories and rules", () => {
     required(e.title, e.id);
     assert.equal(typeof e.locked, "boolean");
     assert.equal(e.demo, e.id === "DEMO");
-    assert.ok(e.locked || e.demo, e.id + " has no playable deck");
+    assert.ok(
+      e.locked || e.demo || e.deck === "dunedays",
+      e.id + " has no playable deck",
+    );
   }
   assert.ok(episodes.some((e) => e.demo && !e.locked));
   assert.deepEqual(

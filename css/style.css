@@ -846,3 +846,32 @@ progress {
     font-size: 11px;
   }
 }
+
+#app[data-screen="dunedays-setup"],
+#app[data-screen="dunedays-results"] {
+  max-width: 840px;
+}
+#dunedays-setup .players [hidden] {
+  display: none;
+}
+.dunedays-timeline {
+  padding: 0;
+  list-style: none;
+}
+.dunedays-timeline li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.dunedays-moves {
+  display: flex;
+  gap: 4px;
+}
+.dunedays-moves button {
+  min-width: 44px;
+  padding: 0 8px;
+}
+#app[data-screen="dunedays-game"] dialog li {
+  margin-block: 6px;
+}

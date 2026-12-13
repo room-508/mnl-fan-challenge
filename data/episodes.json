@@ -7,8 +7,9 @@
   },
   {
     "id": "EP01",
-    "title": "Marvel Cinematic Universe",
-    "locked": true,
+    "title": "Dunedays",
+    "deck": "dunedays",
+    "locked": false,
     "demo": false
   },
   {
