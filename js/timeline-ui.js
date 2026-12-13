@@ -111,9 +111,11 @@ export function createTimelineUI(app, page) {
     const round = `<div class="row"><span class="tag">EP02 · ${title}</span>
       <span>ข้อ ${game.index + 1} / ${game.questions.length} · ${levels[item.level]}</span></div>`;
     if (game.phase === "handoff") {
+      const name = game.names[game.player];
+      const heading = /^ผู้เล่น(?:\s|$)/u.test(name) ? name : `ผู้เล่น ${name}`;
       app.innerHTML =
         round +
-        `<section class="hero timeline-handoff"><h1>ส่งเครื่องให้ ${e(game.names[game.player])}</h1>
+        `<section class="hero timeline-handoff"><h1>${e(heading)}</h1>
         ${button("พร้อมแล้ว", "ready", 'class="primary"')}</section>`;
       return;
     }
