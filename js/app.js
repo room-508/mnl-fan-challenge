@@ -1,0 +1,121 @@
+import { loadData, getCatalog } from "./data.js";
+import { startGame, gameAction } from "./engine.js";
+import { createUI } from "./ui.js";
+import { clearHistory } from "./storage.js";
+const app = document.getElementById("app");
+const state = { catalog: null, game: null, screen: "loading", roundCount: 5 };
+let busy = false,
+  db;
+const { fail, drawHome, rules, categories, drawGame, setup, drawHistory } =
+  createUI(app, state, act);
+async function run(fn) {
+  if (busy) return;
+  busy = true;
+  app.setAttribute("aria-busy", "true");
+  const controls = [...app.querySelectorAll("button:not(:disabled)")];
+  controls.forEach((x) => (x.disabled = true));
+  try {
+    await fn();
+  } catch (err) {
+    fail(err);
+  } finally {
+    busy = false;
+    app.removeAttribute("aria-busy");
+    controls.forEach((x) => {
+      if (x.isConnected) x.disabled = false;
+    });
+  }
+}
+function start(mode, category) {
+  run(async () => {
+    state.game = startGame(
+      db,
+      state.catalog.players,
+      mode,
+      category || "",
+      state.roundCount,
+    );
+    drawGame();
+    window.scrollTo(0, 0);
+  });
+}
+function act(action, value) {
+  if (!state.game) return;
+  const draft =
+    action === "clue" ? app.querySelector("#guess")?.value : undefined;
+  return run(async () => {
+    state.game = gameAction(
+      state.game.id,
+      state.game.revision,
+      action,
+      value ?? null,
+    );
+    drawGame();
+    if (action === "clue" && draft !== undefined && app.querySelector("#guess"))
+      app.querySelector("#guess").value = draft;
+    if (action === "next") window.scrollTo(0, 0);
+  });
+}
+app.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-action]");
+  if (!b || busy) return;
+  switch (b.dataset.action) {
+    case "setup":
+      setup(b.dataset.mode);
+      break;
+    case "startQuick":
+      state.roundCount = Number(document.getElementById("roundCount").value);
+      start(b.dataset.mode);
+      break;
+    case "history":
+      drawHistory();
+      break;
+    case "clearHistory":
+      if (confirm("ล้างประวัติคะแนน?")) {
+        clearHistory();
+        drawHistory();
+      }
+      break;
+    case "rules":
+      rules();
+      break;
+    case "categories":
+      categories();
+      break;
+    case "start":
+      start(b.dataset.mode, b.dataset.category);
+      break;
+    case "home":
+      drawHome();
+      break;
+    case "replay":
+      state.game.mode === "DEMO" ? rules() : setup(state.game.mode);
+      break;
+    default:
+      act(
+        b.dataset.action,
+        b.dataset.index === undefined ? null : Number(b.dataset.index),
+      );
+  }
+});
+document.getElementById("home").addEventListener("click", () => {
+  if (
+    state.catalog &&
+    !busy &&
+    (state.screen !== "game" || confirm("ออกจากเกมนี้หรือไม่?"))
+  )
+    drawHome();
+});
+document.getElementById("history").addEventListener("click", () => {
+  if (
+    state.catalog &&
+    !busy &&
+    (state.screen !== "game" || confirm("ออกจากเกมนี้หรือไม่?"))
+  )
+    drawHistory();
+});
+run(async () => {
+  db = await loadData();
+  state.catalog = getCatalog(db);
+  drawHome();
+});

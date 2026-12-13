@@ -64,7 +64,7 @@ Choose CHARACTER, SPECIAL ITEM or LOCATION as the starting category. The host re
 | Component | Technology |
 | --- | --- |
 | Frontend | HTML5, CSS3, vanilla JavaScript |
-| Database | JSON embedded in `index.html` |
+| Database | Five JSON files under `data/` |
 | State | In-memory game state |
 | Score history | Browser `localStorage` |
 | Hosting | GitHub Pages (`main`, repository root) |
@@ -75,13 +75,20 @@ The question database was migrated from the original Google Sheets application. 
 
 ```text
 mnl-fan-challenge/
-├── index.html    # UI, game engine and embedded question database
-└── README.md     # Project documentation
+├── index.html     # Page shell
+├── css/style.css  # Layout and theme
+├── js/            # App, UI, engine, data and storage modules
+├── data/          # Questions, modes, episodes, demo and rules
+├── docs/          # Architecture and verification
+├── CHANGELOG.md
+└── README.md
 ```
+
+See [Architecture](docs/architecture.md) for module responsibilities and release checks.
 
 ## Development and deployment
 
-To run locally, open `index.html` in a modern browser, or serve the repository with Python:
+Serve the repository root over HTTP so browser modules and JSON requests work. Opening the HTML file directly is unsupported. No build step is required.
 
 ```bash
 python -m http.server 8000
@@ -91,8 +98,8 @@ Then visit `http://localhost:8000/`.
 
 To publish changes:
 
-1. Edit or replace `index.html`.
-2. Commit the changes to `main`.
+1. Test changes on a feature branch.
+2. Merge reviewed changes into `main`.
 3. GitHub Pages automatically rebuilds the site.
 4. Check the [Actions tab](https://github.com/room-508/mnl-fan-challenge/actions) for deployment status.
 
@@ -100,30 +107,17 @@ The publishing source is configured in [Settings → Pages](https://github.com/r
 
 ## Data and maintenance
 
-The `embedded-data` JSON script contains `questions`, `modes`, `episodes`, `demo` and `rules`. Keep question IDs and answer-group IDs stable, preserve five clues per question, and update mode counts when adding or removing questions. Changes in the original Google Sheet do not automatically sync to GitHub.
+The `data/` directory contains separate JSON files for `questions`, `modes`, `episodes`, `demo` and `rules`. Keep question IDs and answer-group IDs stable, preserve five clues per question, and update mode counts when adding or removing questions. Changes in the original Google Sheet do not automatically sync to GitHub.
 
 ## Known limitations
 
-- Answers are publicly accessible in the HTML source. This is intentional for the static version.
+- Answers are publicly accessible in the public JSON files. This is intentional for the static version.
 - Game sessions and scores are not synchronized across devices or players. Clearing browser storage removes local history.
 - Locked episodes, special clues, jackpots and score multipliers are not implemented as playable features in this release.
 - Answer images and references depend on third-party URLs; availability is not guaranteed.
 - No shared leaderboard or administrative content editor is included.
 
-## Changelog
-
-### v1.0.1 — 2026-12-13
-
-- Fixed an undefined `draft` variable when opening clues.
-- Preserved partially typed answers when opening another clue.
-- Fixed answer validation for numeric titles such as *1917*, *2012* and *1899*.
-- Preserved all 735 questions and all eight modes.
-
-### v1.0.0 — 2026-12-13
-
-- Initial GitHub Pages release.
-- Migrated the Quick Play question database, Demo Round, rules and episode catalog.
-- Implemented clue interactions, scoring and local game history.
+See the [changelog](CHANGELOG.md) for release history.
 
 ## Credits
 

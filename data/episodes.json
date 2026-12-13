@@ -1,0 +1,38 @@
+[
+  {
+    "id": "DEMO",
+    "title": "Demo Round",
+    "locked": false,
+    "demo": true
+  },
+  {
+    "id": "EP01",
+    "title": "Marvel Cinematic Universe",
+    "locked": true,
+    "demo": false
+  },
+  {
+    "id": "EP02",
+    "title": "Coming Soon",
+    "locked": true,
+    "demo": false
+  },
+  {
+    "id": "EP03",
+    "title": "Coming Soon",
+    "locked": true,
+    "demo": false
+  },
+  {
+    "id": "EP04",
+    "title": "Coming Soon",
+    "locked": true,
+    "demo": false
+  },
+  {
+    "id": "EP05",
+    "title": "Coming Soon",
+    "locked": true,
+    "demo": false
+  }
+]
